@@ -1,0 +1,60 @@
+# Visual Studio / .NET
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# Build results
+[Bb]in/
+[Oo]bj/
+artifacts/
+TestResults/
+
+# NuGet
+*.nupkg
+packages/
+project.lock.json
+
+# Dotnet publish
+publish/
+
+# Microsoft Azure Web App publish
+*.Publish.xml
+
+# User-specific files
+*.rsuser
+*.DotSettings.user
+
+# Resharper
+_ReSharper*/
+*._ReSharper*/
+
+# Coverage and test results
+*.coverage
+*.coveragexml
+*.trx
+
+# Logs
+*.log
+
+# Local app settings and secrets (do not commit secrets)
+appsettings.Development.json
+secrets.json
+
+# Static web assets generated files
+staticwebassets.*.json
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Ignore build outputs from nested projects
+**/[Bb]in/
+**/[Oo]bj/
