@@ -9,53 +9,83 @@
 
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="10" />
-
+    <meta charset="utf-8"/>
+    <meta http-equiv="refresh" content="10"/>
     <title>Bus Arrivals</title>
     <link rel="icon" href="https://www.oasa.gr/wp-content/uploads/2020/01/fav.png" sizes="32x32">
     <style>
+        table, td, th {
+            border: 1px solid #545454;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
         body {
             background-color: black;
             color: white;
+            font-size: 22pt;
+            font-family: Calibri;
         }
 
         table {
             width: 100%;
         }
+
+        #timeDiv {
+            position: fixed;
+            right: 12px;
+            bottom: 8px;
+            font-size: 16pt;
+            color: #ffffff;
+            text-align: right;
+            padding: 4px 8px;
+            background: rgba(0,0,0,0.35);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
     </style>
 </head>
 <body>
-    <table border="1px solid black" id="busTable">
+    <table>
         <thead>
             <tr>
-                <td>#</td>
-                <td>ΔΙΑΔΡΟΜΗ</td>
-                <td>ΣΤΑΣΗ</td>
-                <td>ΑΦΙΞΗ</td>
+                <td><b>#</b></td>
+                <td><b>ΔΙΑΔΡΟΜΗ</b></td>
+                <td><b>ΣΤΑΣΗ</b></td>
+                <td><b>ΑΦΙΞΗ</b></td>
             </tr>
         </thead>
         <tbody>
-            <script>
-                document.querySelector("tbody").innerHTML = "";
-            </script>
             @{
-                while (!IndexModel.done) { }
                 try
                 {
                     foreach (stopTimes i in IndexModel.arrivals)
                     {
-
                         <tr class="data">
                             <td>@i.line_id</td>
                             <td>@(i.line_name)</td>
-                            <td>@(i.btime2)'</td>
+                            <td>@(i.stop)</td>
+                            <td id="@i.veh_code">@(i.btime2)'</td>
                         </tr>
+                        if (int.Parse(i.btime2) < 15)
+                        {
+                            <script>
+                                    var t = setInterval(function () {
+                                        var ele = document.getElementById('@i.veh_code');
+                                        ele.style.visibility = (ele.style.visibility == 'hidden' ? '' : 'hidden');
+                                    }, 500);
+                                    ele.style.color = 'red';
+                            </script>
+                        }
                     }
                 }
                 catch(InvalidOperationException){}
             }
         </tbody>
     </table>
+    <div id="timeDiv">
+       Τελευταία ενημέρωση: @DateTime.Now.ToString()
+    </div>
 </body>
 </html>
