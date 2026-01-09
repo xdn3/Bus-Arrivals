@@ -60,6 +60,13 @@
             @{
                 try
                 {
+                    if (IndexModel.arrivals == null)
+                    {
+                            <td>-</td> //TODO: Αν δεν υπάρχουν αφίξεις, να εμφανίζεται η ώρα επόμενης αναχώρησης από την αφετηρία.
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                    }
                     foreach (stopTimes i in IndexModel.arrivals)
                     {
                         <tr class="data">
@@ -68,7 +75,7 @@
                             <td>@(i.stop)</td>
                             <td id="@i.veh_code">@(i.btime2)'</td>
                         </tr>
-                        if (int.Parse(i.btime2) < 15)
+                        if (int.Parse(i.btime2) < 10)
                         {
                             <script>
                                     var t = setInterval(function () {

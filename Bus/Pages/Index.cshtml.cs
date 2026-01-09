@@ -32,7 +32,7 @@ public class stopRoutes //API webRoutesForStop response object.
 public class IndexModel : PageModel
 {
     private static HttpClient client = new();
-    private readonly string[] STOP_IDS = ["061040", "400087", "060299"]; //["480019", "480161", "480050"]; Marouda, 2nd Apostolopoulou and Avana, respectively
+    private readonly string[] STOP_IDS = ["480019", "480161", "480050"]; // Marouda, 2nd Apostolopoulou and Avana, respectively. Debugging values: ["061040", "400087", "060299"]
     public static List<stopTimes>? arrivals = new List<stopTimes>();
     public static bool done;
     private static readonly object arrivalsLock = new object();
@@ -77,12 +77,9 @@ public class IndexModel : PageModel
                             {
                                 resp.line_id = route.LineID;
                                 resp.line_name = route.LineDescr;
-                                if (i == "061040") { resp.stop = "пк. алпекойгпым"; }
-                                else if (i == "400087") { resp.stop = "гсап м.жакгяоу"; }
-                                else if (i == "060299") { resp.stop = "ыдеио";}
-                                //if (i == "480019") { resp.stop = "лаяоуда"; }
-                                //else if (i == "480161") { resp.stop = "2Г апостокопоукоу";}
-                                //else if (i == "480050") { resp.stop = "абама";}
+                                if (i == "480019") { resp.stop = "лаяоуда"; } //if (i == "061040") { resp.stop = "пк. алпекойгпым"; }
+                                else if (i == "480161") { resp.stop = "2Г апостокопоукоу"; } //else if (i == "400087") { resp.stop = "гсап м.жакгяоу"; }
+                                else if (i == "480050") { resp.stop = "абама"; } //else if (i == "060299") { resp.stop = "ыдеио";}
                                 newArrivals?.Add(resp);
                                 break;
                             }
