@@ -9,8 +9,8 @@
 
 <html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta http-equiv="refresh" content="10"/>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="30" />
     <title>Bus Arrivals</title>
     <link rel="icon" href="https://www.oasa.gr/wp-content/uploads/2020/01/fav.png" sizes="32x32">
     <style>
@@ -53,6 +53,7 @@
                 <td><b>#</b></td>
                 <td><b>ΔΙΑΔΡΟΜΗ</b></td>
                 <td><b>ΣΤΑΣΗ</b></td>
+                <td><b>ΑΠΟΣΤΑΣΗ</b></td>
                 <td><b>ΑΦΙΞΗ</b></td>
             </tr>
         </thead>
@@ -60,39 +61,64 @@
             @{
                 try
                 {
-                    if (IndexModel.arrivals == null)
-                    {
-                            <td>-</td> //TODO: Αν δεν υπάρχουν αφίξεις, να εμφανίζεται η ώρα επόμενης αναχώρησης από την αφετηρία.
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                    }
                     foreach (stopTimes i in IndexModel.arrivals)
                     {
                         <tr class="data">
-                            <td>@i.line_id</td>
+                            <td>@(i.line_id)</td>
                             <td>@(i.line_name)</td>
                             <td>@(i.stop)</td>
+                            @{
+                                string dist;
+                                try
+                                {
+                                    dist = Math.Round(double.Parse(i.distance) / 1000, 2).ToString() + " km";
+                                }
+                                catch (Exception)
+                                {
+                                    dist = "-";
+                                }
+                            }
+                            <td>@(dist)</td>
                             <td id="@i.veh_code">@(i.btime2)'</td>
                         </tr>
                         if (int.Parse(i.btime2) < 10)
                         {
                             <script>
-                                    var t = setInterval(function () {
+                                var t = setInterval(function () {
                                         var ele = document.getElementById('@i.veh_code');
                                         ele.style.visibility = (ele.style.visibility == 'hidden' ? '' : 'hidden');
-                                    }, 500);
-                                    ele.style.color = 'red';
+                                        }, 500);
+                                ele.style.color = 'red';
                             </script>
                         }
                     }
+                    foreach (stopRoutes i in IndexModel.missingLines)
+                    {
+                        <tr class="data">
+                            <td>@i.LineID</td>
+                            <td>@(i.LineDescr)</td>
+                            <td>@(i.stop)</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                    }
+                    foreach (stopRoutes i in IndexModel.missingLines)
+                    {
+                        <tr class="data">
+                        <td>@i.LineID</td>
+                        <td>@(i.LineDescr)</td>
+                        <td>@(i.stop)</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    }
                 }
-                catch(InvalidOperationException){}
+                catch (InvalidOperationException) { }
             }
         </tbody>
     </table>
     <div id="timeDiv">
-       Τελευταία ενημέρωση: @DateTime.Now.ToString()
+        Τελευταία ενημέρωση: <span id="date"></span><script>document.getElementById("date").innerHTML = `${("0" + new Date().getDate()).slice(-2)}/${("0" + new Date().getMonth()+1).slice(-2)}/${new Date().getFullYear()} ${("0" + new Date().getHours()).slice(-2)}:${("0" + new Date().getMinutes()).slice(-2)}:${("0" + new Date().getSeconds()).slice(-2)}`</script>
     </div>
 </body>
 </html>
